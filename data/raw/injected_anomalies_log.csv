@@ -1,0 +1,18 @@
+anomaly_type,column,rows_affected,real_world_cause
+missing_value,gh_team_size,250,GitHub API rate-limit / timeout during enrichment
+missing_value,git_diff_test_churn,200,diff not computed for some commits
+missing_value,gh_test_lines_per_kloc,350,test-density metric job failed
+missing_value,tr_duration,150,build log truncated / runner crashed
+missing_value,gh_lang,100,language detection failed
+missing_value,gh_by_core_team_member,150,committer not matched to team list
+invalid_value,tr_duration,60,negative duration (clock skew between runner and server)
+invalid_value,gh_team_size,40,team size 0/-1 (default sentinel written by collector)
+invalid_value,gh_test_lines_per_kloc,30,impossible test density (unit error)
+outlier,git_diff_src_churn,30,mass refactor / vendored dependency commit
+inconsistent_label,gh_lang,500,case/whitespace differences between tools
+inconsistent_label,tr_status,600,case/whitespace differences in exported status
+inconsistent_label,git_branch,469,master written as Master/origin/master/main
+mixed_types,gh_is_pr,1250,"booleans exported as 1/0, yes/no, True/False"
+mixed_types,tr_duration,400,"duration stored as text with unit suffix, e.g. '412s'"
+mixed_formats,gh_build_started_at,900,3 timestamp formats from different exporters
+duplicate_row,*,150,webhook retry logged the same build twice

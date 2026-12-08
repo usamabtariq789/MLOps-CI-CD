@@ -1,0 +1,193 @@
+{
+  "info": {
+    "name": "COM774 CW2 - CI/CD Build Failure Predictor API",
+    "_postman_id": "c7740002-0001-4000-8000-000000000001",
+    "description": "Automated API validation collection for local Docker and Azure ML endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Model is loaded', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.status).to.eql('ok');",
+              "    pm.expect(json.model_loaded).to.eql(true);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "Model Info",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Champion metadata returned', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json).to.have.property('champion_name');",
+              "    pm.expect(json).to.have.property('decision_threshold');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/model-info"
+      }
+    },
+    {
+      "name": "Predict - Low Risk Commit",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response time < 500ms', function () { pm.expect(pm.response.responseTime).to.be.below(500); });",
+              "pm.test('Valid probability and LOW/MEDIUM risk', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.build_failed_probability).to.be.within(0, 1);",
+              "    pm.expect(json.risk_level).to.be.oneOf(['LOW', 'MEDIUM']);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"gh_team_size\": 5,\n  \"gh_num_commits_in_push\": 1,\n  \"git_diff_src_churn\": 25,\n  \"git_diff_test_churn\": 40,\n  \"gh_diff_files_added\": 0,\n  \"gh_diff_files_deleted\": 0,\n  \"gh_diff_files_modified\": 2,\n  \"gh_diff_tests_added\": 2,\n  \"gh_sloc\": 15000,\n  \"gh_test_lines_per_kloc\": 600.0,\n  \"build_hour\": 14,\n  \"project_fail_rate_last5\": 0.0,\n  \"gh_is_pr\": 0,\n  \"gh_by_core_team_member\": 1,\n  \"is_weekend\": 0,\n  \"is_night_build\": 0,\n  \"prev_build_failed\": 0,\n  \"test_churn_missing\": 0,\n  \"branch_type\": \"master\",\n  \"gh_lang\": \"python\"\n}"
+        },
+        "url": "{{base_url}}/predict"
+      }
+    },
+    {
+      "name": "Predict - High Risk Commit",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('High risk commit flagged as HIGH', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.risk_level).to.eql('HIGH');",
+              "    pm.expect(json.predicted_failure).to.eql(1);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"gh_team_size\": 35,\n  \"gh_num_commits_in_push\": 12,\n  \"git_diff_src_churn\": 4200,\n  \"git_diff_test_churn\": 0,\n  \"gh_diff_files_added\": 5,\n  \"gh_diff_files_deleted\": 2,\n  \"gh_diff_files_modified\": 38,\n  \"gh_diff_tests_added\": 0,\n  \"gh_sloc\": 120000,\n  \"gh_test_lines_per_kloc\": 120.0,\n  \"build_hour\": 3,\n  \"project_fail_rate_last5\": 0.8,\n  \"gh_is_pr\": 1,\n  \"gh_by_core_team_member\": 0,\n  \"is_weekend\": 1,\n  \"is_night_build\": 1,\n  \"prev_build_failed\": 1,\n  \"test_churn_missing\": 0,\n  \"branch_type\": \"feature\",\n  \"gh_lang\": \"ruby\"\n}"
+        },
+        "url": "{{base_url}}/predict"
+      }
+    },
+    {
+      "name": "Predict - Invalid Payload (422 Validation)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Invalid payload returns 422', function () { pm.response.to.have.status(422); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"gh_team_size\": -1,\n  \"git_diff_src_churn\": -50,\n  \"build_hour\": 29\n}"
+        },
+        "url": "{{base_url}}/predict"
+      }
+    },
+    {
+      "name": "Batch Predict",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Batch returns 2 predictions', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.count).to.eql(2);",
+              "    pm.expect(json.predictions.length).to.eql(2);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"commits\": [\n    {\n      \"gh_team_size\": 5,\n      \"gh_num_commits_in_push\": 1,\n      \"git_diff_src_churn\": 25,\n      \"git_diff_test_churn\": 40,\n      \"gh_diff_files_added\": 0,\n      \"gh_diff_files_deleted\": 0,\n      \"gh_diff_files_modified\": 2,\n      \"gh_diff_tests_added\": 2,\n      \"gh_sloc\": 15000,\n      \"gh_test_lines_per_kloc\": 600.0,\n      \"build_hour\": 14,\n      \"project_fail_rate_last5\": 0.0,\n      \"gh_is_pr\": 0,\n      \"gh_by_core_team_member\": 1,\n      \"is_weekend\": 0,\n      \"is_night_build\": 0,\n      \"prev_build_failed\": 0,\n      \"test_churn_missing\": 0,\n      \"branch_type\": \"master\",\n      \"gh_lang\": \"python\"\n    },\n    {\n      \"gh_team_size\": 35,\n      \"gh_num_commits_in_push\": 12,\n      \"git_diff_src_churn\": 4200,\n      \"git_diff_test_churn\": 0,\n      \"gh_diff_files_added\": 5,\n      \"gh_diff_files_deleted\": 2,\n      \"gh_diff_files_modified\": 38,\n      \"gh_diff_tests_added\": 0,\n      \"gh_sloc\": 120000,\n      \"gh_test_lines_per_kloc\": 120.0,\n      \"build_hour\": 3,\n      \"project_fail_rate_last5\": 0.8,\n      \"gh_is_pr\": 1,\n      \"gh_by_core_team_member\": 0,\n      \"is_weekend\": 1,\n      \"is_night_build\": 1,\n      \"prev_build_failed\": 1,\n      \"test_churn_missing\": 0,\n      \"branch_type\": \"feature\",\n      \"gh_lang\": \"ruby\"\n    }\n  ]\n}"
+        },
+        "url": "{{base_url}}/predict/batch"
+      }
+    }
+  ]
+}

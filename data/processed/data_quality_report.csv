@@ -1,0 +1,9 @@
+,before,after
+rows,5150,4928
+duplicate rows,150,0
+missing cells,1246,0
+distinct tr_status labels,16,3
+distinct gh_lang labels,12,3
+distinct gh_is_pr values,8,2
+negative durations,61,0
+team size <= 0,41,0

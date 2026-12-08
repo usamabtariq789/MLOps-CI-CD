@@ -1,0 +1,176 @@
+{
+  "metadata": {
+    "champion_name": "logreg_balanced",
+    "model_type": "logreg",
+    "decision_threshold": 0.6,
+    "input_features": [
+      "gh_team_size",
+      "gh_num_commits_in_push",
+      "git_diff_src_churn",
+      "git_diff_test_churn",
+      "gh_diff_files_added",
+      "gh_diff_files_deleted",
+      "gh_diff_files_modified",
+      "gh_diff_tests_added",
+      "gh_sloc",
+      "gh_test_lines_per_kloc",
+      "build_hour",
+      "project_fail_rate_last5",
+      "gh_is_pr",
+      "gh_by_core_team_member",
+      "is_weekend",
+      "is_night_build",
+      "prev_build_failed",
+      "test_churn_missing",
+      "branch_type",
+      "gh_lang"
+    ],
+    "data_path": "data\\processed\\ci_builds_clean.csv",
+    "total_rows": 4928,
+    "splits": {
+      "train_rows": 3449,
+      "val_rows": 739,
+      "test_rows": 740,
+      "train_start": "2026-01-05 00:23:00",
+      "train_end": "2026-05-06 19:06:42",
+      "val_start": "2026-05-06 21:52:06",
+      "val_end": "2026-06-02 14:24:06",
+      "test_start": "2026-06-02 17:28:02",
+      "test_end": "2026-06-29 22:15:51"
+    },
+    "regression_gate_passed": true,
+    "regression_gate_reasons": [],
+    "mlflow_tracking_uri": "sqlite:///C:/Personal/Usama/Intelligence Engineering and Infrastructure/cw2/mlflow.db",
+    "mlflow_run_id": "a80f095e79044fdfbbf802e2abb17d5c",
+    "iteration_1_run_id": "f5d1f5d2753941d98982897c8710bad5",
+    "trained_at_utc": "2026-12-08T05:30:46.071457+00:00"
+  },
+  "iteration_1": {
+    "name": "baseline_logreg",
+    "val_metrics": {
+      "roc_auc": 0.7241194262854912,
+      "pr_auc": 0.4802958396821139,
+      "f1": 0.35384615384615387,
+      "precision": 0.6133333333333333,
+      "recall": 0.24864864864864866,
+      "accuracy": 0.7726657645466847,
+      "brier_score": 0.16319275295732222,
+      "threshold": 0.5
+    },
+    "test_metrics": {
+      "roc_auc": 0.7067755607981127,
+      "pr_auc": 0.46621974567770635,
+      "f1": 0.3178294573643411,
+      "precision": 0.5125,
+      "recall": 0.2303370786516854,
+      "accuracy": 0.7621621621621621,
+      "brier_score": 0.16192734783362586,
+      "threshold": 0.5
+    }
+  },
+  "iteration_2": {
+    "name": "logreg_balanced",
+    "candidates_val_summary": [
+      {
+        "name": "logreg_balanced",
+        "val_pr_auc": 0.4826,
+        "best_threshold": 0.6,
+        "val_f1_tuned": 0.5013
+      },
+      {
+        "name": "random_forest_balanced",
+        "val_pr_auc": 0.4294,
+        "best_threshold": 0.35,
+        "val_f1_tuned": 0.4974
+      },
+      {
+        "name": "hist_gb_balanced",
+        "val_pr_auc": 0.4485,
+        "best_threshold": 0.4,
+        "val_f1_tuned": 0.471
+      }
+    ],
+    "val_metrics": {
+      "roc_auc": 0.7243340813737926,
+      "pr_auc": 0.48263166394101986,
+      "f1": 0.5013477088948787,
+      "precision": 0.5,
+      "recall": 0.5027027027027027,
+      "accuracy": 0.7496617050067659,
+      "brier_score": 0.21140589996645423,
+      "threshold": 0.6
+    },
+    "test_metrics": {
+      "roc_auc": 0.7072154024551163,
+      "pr_auc": 0.4671084466021398,
+      "f1": 0.4797843665768194,
+      "precision": 0.46113989637305697,
+      "recall": 0.5,
+      "accuracy": 0.7391891891891892,
+      "brier_score": 0.2148454382228909,
+      "threshold": 0.6
+    },
+    "slice_metrics_lang": {
+      "java": {
+        "support": 369,
+        "positive_rate": 0.24119241192411925,
+        "f1": 0.4581005586592179,
+        "precision": 0.45555555555555555,
+        "recall": 0.4606741573033708
+      },
+      "python": {
+        "support": 92,
+        "positive_rate": 0.2826086956521739,
+        "f1": 0.4727272727272727,
+        "precision": 0.4482758620689655,
+        "recall": 0.5
+      },
+      "ruby": {
+        "support": 279,
+        "positive_rate": 0.22580645161290322,
+        "f1": 0.5109489051094891,
+        "precision": 0.47297297297297297,
+        "recall": 0.5555555555555556
+      }
+    },
+    "slice_metrics_branch": {
+      "develop": {
+        "support": 55,
+        "positive_rate": 0.18181818181818182,
+        "f1": 0.6153846153846154,
+        "precision": 0.5,
+        "recall": 0.8
+      },
+      "feature": {
+        "support": 122,
+        "positive_rate": 0.30327868852459017,
+        "f1": 0.5263157894736842,
+        "precision": 0.5128205128205128,
+        "recall": 0.5405405405405406
+      },
+      "fix": {
+        "support": 91,
+        "positive_rate": 0.2857142857142857,
+        "f1": 0.52,
+        "precision": 0.5416666666666666,
+        "recall": 0.5
+      },
+      "master": {
+        "support": 454,
+        "positive_rate": 0.22466960352422907,
+        "f1": 0.4339622641509434,
+        "precision": 0.41818181818181815,
+        "recall": 0.45098039215686275
+      },
+      "release": {
+        "support": 18,
+        "positive_rate": 0.16666666666666666,
+        "f1": 0.5714285714285714,
+        "precision": 0.5,
+        "recall": 0.6666666666666666
+      }
+    }
+  },
+  "regression_gate_passed": true,
+  "regression_gate_reasons": []
+}
