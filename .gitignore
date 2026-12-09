@@ -4,5 +4,6 @@ __pycache__/
 mlruns/
 mlartifacts/
 mlflow.db
+azureml/_deploy_code/
 .env
 .pytest_cache/

@@ -67,3 +67,36 @@ Headless benchmark (20 users for 15 seconds):
 .\.venv\Scripts\locust.exe -f load_tests/locustfile.py --headless -u 20 -r 5 -t 15s --host http://127.0.0.1:8000 --csv=reports/locust_local
 ```
 
+## Stage 3: Drift Monitoring & Iteration 3 Retraining
+1. Simulate incoming drifted July 2026 builds (`1,000` rows):
+```powershell
+.\.venv\Scripts\python.exe -m src.simulate_july_batch
+```
+2. Run PSI + Kolmogorov-Smirnov drift detection (generates `reports/drift_report.html` and `reports/drift_report.json`):
+```powershell
+.\.venv\Scripts\python.exe -m src.monitor
+```
+3. Run drift-triggered Iteration 3 retraining (logs to MLflow and saves `models/retrained_v3_model.joblib`):
+```powershell
+.\.venv\Scripts\python.exe -m src.retrain
+```
+
+## Microsoft Azure ML Deployment (CLI v2 / SDK v2)
+1. Log in and set defaults (`az login`, `az account set --subscription <SUB_ID>`):
+```powershell
+az ml data create -f azureml/data_asset_v2.yml -g <RESOURCE_GROUP> -w <WORKSPACE>
+az ml model create --name ci-build-failure-predictor --path models --type custom_model -g <RESOURCE_GROUP> -w <WORKSPACE>
+az ml online-endpoint create -f azureml/endpoint.yml -g <RESOURCE_GROUP> -w <WORKSPACE>
+az ml online-deployment create -f azureml/deployment.yml --all-traffic -g <RESOURCE_GROUP> -w <WORKSPACE>
+```
+2. Or register Data Assets `v1`, `v2`, `v3` and the champion model via Python SDK:
+```powershell
+.\.venv\Scripts\python.exe azureml/setup_azureml.py
+```
+
+## GitHub Actions CI/CD & Live Commit Risk Prediction
+`.github/workflows/ci_cd.yml` runs on every `push` / `pull_request` to `main`:
+- Trains Iteration 1 & 2, runs the Regression Gate and `unittest` suite.
+- Builds the Docker container (or calls `AZURE_ENDPOINT_URL` if set as a GitHub Secret) and posts real-time commit risk predictions to the GitHub Actions Summary and Pull Request comments.
+
+

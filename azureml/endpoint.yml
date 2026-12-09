@@ -1,0 +1,4 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineEndpoint.schema.json
+name: ci-build-predictor-ep
+auth_mode: key
+description: Real-time CI/CD build failure prediction Managed Online Endpoint (COM774 CW2).

@@ -1,0 +1,98 @@
+{
+  "generated_at_utc": "2026-12-08T09:54:45.113789+00:00",
+  "reference_rows": 3449,
+  "incoming_rows": 1000,
+  "ref_failure_rate": 0.24325891562771818,
+  "incoming_failure_rate": 0.587,
+  "drift_detected": true,
+  "drift_reasons": [
+    "Major PSI (>=0.20) on features: gh_diff_files_modified, gh_team_size, project_fail_rate_last5, git_diff_src_churn, prev_build_failed, gh_is_pr",
+    "Moderate PSI+KS shift on >=2 features: gh_diff_files_modified, gh_team_size, project_fail_rate_last5, git_diff_src_churn, prev_build_failed, gh_is_pr, gh_test_lines_per_kloc"
+  ],
+  "baseline_test_metrics": {
+    "roc_auc": 0.7072154024551163,
+    "pr_auc": 0.4671084466021398,
+    "f1": 0.4797843665768194,
+    "precision": 0.46113989637305697,
+    "recall": 0.5,
+    "accuracy": 0.7391891891891892,
+    "brier_score": 0.2148454382228909,
+    "threshold": 0.6
+  },
+  "incoming_batch_metrics": {
+    "roc_auc": 0.7502175876847433,
+    "pr_auc": 0.7929150550305873,
+    "f1": 0.7662141779788839,
+    "precision": 0.6874154262516915,
+    "recall": 0.8654173764906303,
+    "accuracy": 0.69,
+    "brier_score": 0.2134669138981267,
+    "threshold": 0.6
+  },
+  "feature_drift": [
+    {
+      "feature": "gh_diff_files_modified",
+      "ref_mean": 2.3882284720208755,
+      "cur_mean": 7.198,
+      "psi": 3.0911,
+      "ks_stat": 0.4413,
+      "ks_p_value": 8.002859487130494e-137
+    },
+    {
+      "feature": "gh_team_size",
+      "ref_mean": 8.042621049579589,
+      "cur_mean": 12.195,
+      "psi": 2.2097,
+      "ks_stat": 0.3897,
+      "ks_p_value": 7.739570324416067e-106
+    },
+    {
+      "feature": "project_fail_rate_last5",
+      "ref_mean": 0.24311415003282213,
+      "cur_mean": 0.5504,
+      "psi": 1.0853,
+      "ks_stat": 0.4227,
+      "ks_p_value": 3.7117923874099527e-125
+    },
+    {
+      "feature": "git_diff_src_churn",
+      "ref_mean": 992.5859669469412,
+      "cur_mean": 224.95,
+      "psi": 0.6272,
+      "ks_stat": 0.3024,
+      "ks_p_value": 3.5917353341888255e-63
+    },
+    {
+      "feature": "prev_build_failed",
+      "ref_mean": 0.24122934183821398,
+      "cur_mean": 0.574,
+      "psi": 0.4806,
+      "ks_stat": 0.3328,
+      "ks_p_value": 1.1190582886894381e-76
+    },
+    {
+      "feature": "gh_is_pr",
+      "ref_mean": 0.3485068135691505,
+      "cur_mean": 0.598,
+      "psi": 0.2552,
+      "ks_stat": 0.2495,
+      "ks_p_value": 6.62271302104893e-43
+    },
+    {
+      "feature": "gh_test_lines_per_kloc",
+      "ref_mean": 424.9889489707161,
+      "cur_mean": 372.00160999999997,
+      "psi": 0.1871,
+      "ks_stat": 0.18,
+      "ks_p_value": 1.9880741477254164e-22
+    },
+    {
+      "feature": "git_diff_test_churn",
+      "ref_mean": 16.68686575819078,
+      "cur_mean": 12.441,
+      "psi": 0.0539,
+      "ks_stat": 0.0755,
+      "ks_p_value": 0.0002693061341230756
+    }
+  ]
+}

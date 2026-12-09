@@ -1,0 +1,12 @@
+name: ci-build-predictor-env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - scikit-learn==1.7.2
+      - pandas>=2.0.0
+      - numpy>=1.26.0
+      - joblib>=1.4.0
+      - azureml-inference-server-http

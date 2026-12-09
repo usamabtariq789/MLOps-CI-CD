@@ -1,0 +1,6 @@
+$schema: https://azuremlschemas.azureedge.net/latest/data.schema.json
+type: uri_file
+name: ci-builds-data
+version: 2
+description: Cleaned CW1 TravisTorrent-style CI build log (4928 rows, leak-free).
+path: ../data/processed/ci_builds_clean.csv

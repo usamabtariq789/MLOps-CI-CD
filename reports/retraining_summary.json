@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "trained_at_utc": "2026-12-08T09:55:09.003227+00:00",
+  "mlflow_run_id": "824cc1d6860449158cb351bc05298e0b",
+  "v3_dataset_path": "data\\processed\\ci_builds_v3_combined.csv",
+  "v3_total_rows": 5928,
+  "decision_threshold": 0.56,
+  "old_champion_july_holdout": {
+    "roc_auc": 0.7286821705426356,
+    "pr_auc": 0.7715776356718465,
+    "f1": 0.7346938775510204,
+    "precision": 0.6515837104072398,
+    "recall": 0.8421052631578947,
+    "accuracy": 0.6533333333333333,
+    "brier_score": 0.22726132854025555,
+    "threshold": 0.6
+  },
+  "iteration_3_july_holdout": {
+    "roc_auc": 0.7315381476948184,
+    "pr_auc": 0.7775448507731785,
+    "f1": 0.746268656716418,
+    "precision": 0.6493506493506493,
+    "recall": 0.8771929824561403,
+    "accuracy": 0.66,
+    "brier_score": 0.224868126860675,
+    "threshold": 0.56
+  },
+  "regression_gate_passed": true,
+  "regression_gate_reasons": [],
+  "promoted_to_champion": false
+}
